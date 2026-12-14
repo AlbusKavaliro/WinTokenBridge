@@ -1,7 +1,10 @@
 name: "Lint PR"
 
 on:
-  pull_request_target:
+  # pull_request_target is blocked by default in public repositories since
+  # 2026-12-02. This workflow only reads the PR title, so pull_request is
+  # sufficient and does not need a write token or secrets.
+  pull_request:
     types:
       - opened
       - edited
